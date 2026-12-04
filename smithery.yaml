@@ -1,0 +1,34 @@
+# Smithery configuration for TradingLookup Open Data (directory-clean remote MCP)
+# Submit at https://smithery.ai/new (Remote / Streamable HTTP)
+runtime: remote
+remote:
+  transport: streamable-http
+  url: https://tradinglookup.com/mcp/directory
+serverCard: https://tradinglookup.com/.well-known/mcp/server-card.json
+name: tradinglookup/data
+title: TradingLookup Open Data
+description: >-
+  Zero-auth, read-only MCP server for dated facts on prop firms, retail CFD
+  loss rates (with FCA COBS 22.5 warning), US/UK crypto exchange access, Indian
+  stockbroker fees, central bank release schedules, and global market hours
+  under CC BY 4.0.
+license: CC-BY-4.0
+homepage: https://tradinglookup.com/for-ai-agents/
+documentation: https://tradinglookup.com/data/
+authentication: none
+startCommand:
+  type: http
+  url: https://tradinglookup.com/mcp/directory
+  configSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+tags:
+  - finance
+  - open-data
+  - prop-firms
+  - cfd-brokers
+  - crypto-exchanges
+  - market-hours
+  - economic-calendar
+  - cc-by-4.0

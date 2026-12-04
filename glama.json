@@ -1,0 +1,35 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": [
+    "tradinglookup"
+  ],
+  "name": "TradingLookup Open Data",
+  "slug": "tradinglookup",
+  "description": "Unauthenticated, read-only open financial data MCP server (CC BY 4.0) covering prop firm pricing and rule changes, retail CFD loss rates (with mandatory FCA COBS 22.5 risk notice), US 50-state and UK FCA crypto exchange access, Indian stockbroker charges, economic release calendars, and global exchange hours.",
+  "transport": "streamable-http",
+  "url": "https://tradinglookup.com/mcp/directory",
+  "serverCard": "https://tradinglookup.com/.well-known/mcp/server-card.json",
+  "openApi": "https://tradinglookup.com/openapi.json",
+  "homepage": "https://tradinglookup.com/for-ai-agents/",
+  "documentation": "https://tradinglookup.com/data/",
+  "privacyPolicy": "https://tradinglookup.com/privacy/",
+  "termsOfService": "https://tradinglookup.com/terms/",
+  "support": "https://tradinglookup.com/contact/",
+  "icon": "https://tradinglookup.com/logo-512.png",
+  "license": "CC-BY-4.0",
+  "authentication": "none",
+  "sponsoredContent": false,
+  "categories": [
+    "Finance",
+    "Data"
+  ],
+  "tags": [
+    "open-data",
+    "prop-firms",
+    "cfd-loss-rates",
+    "crypto-exchanges",
+    "market-hours",
+    "economic-calendar",
+    "india-brokers"
+  ]
+}
