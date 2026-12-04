@@ -42,3 +42,7 @@ Unauthenticated, read-only open financial data MCP server from [TradingLookup](h
 ```
 
 CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. Data only, not financial advice. Verified by TradingLookup.
+
+## Glama Directory
+
+Browse the server's tools, inspect its health status, or test it online in MCP Inspector on the [TradingLookup Open Data Glama listing](https://glama.ai/mcp/connectors/io.github.tradinglookup/data).
