@@ -1,7 +1,7 @@
 {
   "name": "TradingLookup Open Data",
   "short_description": "Zero-auth read-only financial open data MCP server (prop firms, CFD loss rates, crypto access, market hours, economic releases) under CC BY 4.0.",
-  "description": "TradingLookup exposes 16 read-only, unauthenticated MCP tools backed by CC BY 4.0 datasets read from firms' own pages and official regulatory/exchange calendars. Includes dated prop firm evaluations and rule changes, retail CFD loss rates (with mandatory FCA COBS 22.5 warning: CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage.), US state and UK FCA crypto exchange access, Indian stockbroker fee schedules, scheduled macro releases, and exchange trading hours.",
+  "description": "TradingLookup exposes 18 read-only, unauthenticated MCP tools backed by CC BY 4.0 datasets read from firms' own pages and official regulatory/exchange calendars. Includes dated prop firm evaluations, rule changes, and 44.4M-path Monte Carlo pass-rate simulations, retail CFD loss rates (with mandatory FCA COBS 22.5 warning: CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage.), US state and UK FCA crypto exchange access, Indian stockbroker fee schedules, scheduled macro releases, and exchange trading hours.",
   "transport": "streamable-http",
   "endpoint_url": "https://tradinglookup.com/mcp/directory",
   "server_card_url": "https://tradinglookup.com/.well-known/mcp/server-card.json",
