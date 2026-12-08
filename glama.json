@@ -5,7 +5,7 @@
   ],
   "name": "TradingLookup Open Data",
   "slug": "tradinglookup",
-  "description": "Unauthenticated, read-only open financial data MCP server (CC BY 4.0) covering prop firm pricing and rule changes, retail CFD loss rates (with mandatory FCA COBS 22.5 risk notice), US 50-state and UK FCA crypto exchange access, Indian stockbroker charges, economic release calendars, and global exchange hours.",
+  "description": "Unauthenticated, read-only open financial data MCP server (18 directory-clean tools, CC BY 4.0) covering prop firm pricing, rule changes, and 44.4M-path Monte Carlo pass-rate simulations, retail CFD loss rates (with mandatory FCA COBS 22.5 risk notice), US 50-state and UK FCA crypto exchange access, Indian stockbroker charges, economic release calendars, and global exchange hours.",
   "transport": "streamable-http",
   "url": "https://tradinglookup.com/mcp/directory",
   "serverCard": "https://tradinglookup.com/.well-known/mcp/server-card.json",
