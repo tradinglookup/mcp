@@ -1,0 +1,271 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name": "io.github.tradinglookup/data",
+    "title": "TradingLookup open data",
+    "description": "Prop firm, broker and exchange data plus codes firms issued to us. Read-only, CC BY 4.0.",
+    "version": "2.0.0",
+    "websiteUrl": "https://tradinglookup.com/data/",
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://tradinglookup.com/mcp"
+      }
+    ],
+    "icons": [
+      {
+        "src": "https://tradinglookup.com/logo-512.png",
+        "mimeType": "image/png",
+        "sizes": [
+          "512x512"
+        ]
+      }
+    ]
+  },
+  "endpoints": {
+    "streamable_http": "https://tradinglookup.com/mcp",
+    "directory_streamable_http": "https://tradinglookup.com/mcp/directory",
+    "openapi": "https://tradinglookup.com/openapi.json",
+    "catalog": "https://tradinglookup.com/data/catalog.json"
+  },
+  "protocols": [
+    "2025-11-25",
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "auth": "none",
+  "read_only": true,
+  "license": "CC-BY-4.0",
+  "tool_count": 19,
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search TradingLookup",
+      "description": "Find prop firms, brokers, crypto exchanges and open datasets on TradingLookup by name or topic. Returns matches with their page address. Use get_facts or get_dataset next.",
+      "directory_safe": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_facts",
+      "title": "Facts for one firm",
+      "description": "The dated facts TradingLookup publishes for one prop firm, broker or crypto exchange (for example cheapest plan, profit split, platforms), each read from the firm's own pages, with the page to cite. If the firm issued TradingLookup a discount code, it is included with our disclosure.",
+      "directory_safe": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_datasets",
+      "title": "List open datasets",
+      "description": "Every open dataset TradingLookup publishes (CC BY 4.0): prop firm prices and rules, CFD loss rates, broker and exchange fees, market calendars and macro series. Returns id, name, page and data date.",
+      "directory_safe": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_dataset",
+      "title": "Describe one dataset",
+      "description": "One dataset in full: what it holds, its files with columns and row counts, the download addresses, the licence and how to cite it.",
+      "directory_safe": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "read_rows",
+      "title": "Read rows from a dataset file",
+      "description": "Rows from one CSV file of a dataset, at most 50 a call. Filter with \"where\" (column: text the value must contain). Files over 200 KB are not read whole: filter by firm_slug to read one firm, or use the download address in the result.",
+      "directory_safe": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_promo_code",
+      "title": "Promo code for a prop firm",
+      "description": "The discount code a prop firm issued to TradingLookup, if we hold one: the code, what it gives, the date the firm issued it, the firm's own website and our page for it. Leave \"firm\" empty to list every code we hold. We only list codes the firm gave us; if we hold none for a firm, it says so.",
+      "directory_safe": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "find_prop_firms",
+      "title": "Find prop firm plans by cost",
+      "description": "Prop firm plans that cost least to reach a funded account, one plan per firm, from each firm's own pages. Filter by market, account size, country (firms whose own list names it are left out), news-trading rule, platform, budget, drawdown type, max steps, no consistency rule, no time limit, max activation fee, on-chain payout proof, payout rail and checkout rail. Prices are without any promo code; cost_to_funded_usd is price plus any activation fee (our sum). Each result returns payout_rails, checkout_rails and the firm's facts page to cite.",
+      "directory_safe": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_rule_changes",
+      "title": "Rule and price changes at one prop firm",
+      "description": "What changed in TradingLookup's record of one prop firm's rules and prices between our weekly reads of its own pages, newest first: old and new value, date, the firm's page and an Internet Archive copy. A row means our recorded value differed between two reads.",
+      "directory_safe": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "is_market_open",
+      "title": "Is a market open?",
+      "description": "Whether a stock exchange is open now or at a given time, from the exchange's own published hours and holidays: NYSE, Nasdaq, London (LSE), India (NSE, BSE), Pakistan (PSX), Nigeria (NGX), Johannesburg (JSE), Saudi (Tadawul), Dubai (DFM) and CME FX futures. Gives today's sessions in the exchange's local time, any holiday or early close, and the next ones. Leave \"exchange\" empty for every exchange plus forex and crypto.",
+      "directory_safe": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "compare_prop_firms",
+      "title": "Compare prop firms side by side",
+      "description": "Two to four prop firms side by side from each firm's own pages: cheapest plan at the account size asked, cost to reach funded, profit split, drawdown, platforms, news-trading rule and the date we read them. Prices are without any promo code. Each firm links its facts page to cite.",
+      "directory_safe": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "check_country_access",
+      "title": "Which prop firms take traders from a country",
+      "description": "For one country, which futures or forex prop firms' own restricted-country lists name it and which do not, with the date we read each list, its source, and each firm's measured payout_rails and checkout_rails. Or, with \"firm\", what one firm's list says about that country. A firm not naming a country is not a promise it will accept a trader there.",
+      "directory_safe": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_payout_proof",
+      "title": "Public evidence that a prop firm pays",
+      "description": "What public evidence shows a prop firm pays its traders, in TradingLookup's Payout Proof record: the payout total the firm prints, any share of funded traders paid, payouts an outside tracker counts, and stablecoin payouts we count on public blockchains from addresses the firm publishes. Leave \"firm\" empty for the count of firms at each evidence level. A level describes the evidence we found, not the firm.",
+      "directory_safe": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_cfd_loss_rate",
+      "title": "Retail CFD account loss rates",
+      "description": "Retail CFD account loss-rate percentages published on UK and EU providers' own pages, with legal entity, regulator, read date, source link and mandatory FCA COBS 22.5 risk warning. Leave \"broker\" empty to list all tracked providers.",
+      "directory_safe": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "check_crypto_access",
+      "title": "Check crypto exchange access (US states & UK FCA)",
+      "description": "Check whether a crypto exchange serves a US state (50 states, DC and territories) or its UK FCA cryptoasset register FRN, promotion approver and FCA Warning List status. Leave \"exchange\" empty to list all tracked exchanges for that region.",
+      "directory_safe": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "calculate_prop_risk",
+      "title": "Calculate prop firm drawdown & risk maths",
+      "description": "Deterministic arithmetic for a prop firm account: risk per trade in USD, consecutive full-stop losses to breach max drawdown, a 25% buffer daily-loss guardrail, and the gain required to recover from a 50% drawdown. Maths only, not financial or trading advice.",
+      "directory_safe": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_economic_releases",
+      "title": "Upcoming central bank & macro release dates",
+      "description": "Scheduled official dates and times for central bank policy decisions (FOMC, BoE, ECB, RBA, SARB, RBI and more) and macro indicators (CPI, NFP, GDP, PCE, PPI), read from official agency calendars with TradingLookup source pages.",
+      "directory_safe": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "calculate_india_brokerage",
+      "title": "Calculate Indian stockbroker fees & statutory charges",
+      "description": "Deterministic brokerage and Indian statutory charges (STT, NSE exchange transaction charge, SEBI fee, stamp duty, DP charge and GST) for a round-trip trade at Zerodha, Groww, AngelOne, Kotak Neo, HDFC Sky, Upstox, Dhan, Fyers or 5paisa, with each broker's own fee page URL.",
+      "directory_safe": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "compare_firms",
+      "title": "Compare two prop firms with Monte Carlo survival & cost",
+      "description": "Head-to-head comparison of two prop firms on verified all-in cost to funded, profit split, drawdown rules, news-trading policy, and 44.4M-path Monte Carlo first-payout probability and expected total cost.",
+      "directory_safe": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "simulate_pass_cost",
+      "title": "Simulate prop firm evaluation pass rate & expected cost",
+      "description": "Reads TradingLookup's 44.4M-path Monte Carlo prop-firm study to return evaluation pass probability, funded-to-payout rate, expected attempts to pass, and expected total cost to first payout for a firm under conservative (45% WR), balanced (50% WR), or aggressive (55% WR) trader profiles.",
+      "directory_safe": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

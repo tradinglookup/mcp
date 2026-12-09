@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tradinglookup/data",
+  "title": "TradingLookup open data",
+  "description": "Prop firm, broker and exchange data plus codes firms issued to us. Read-only, CC BY 4.0.",
+  "version": "2.0.0",
+  "websiteUrl": "https://tradinglookup.com/data/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://tradinglookup.com/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://tradinglookup.com/logo-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ]
+}

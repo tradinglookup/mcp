@@ -6,6 +6,7 @@ Unauthenticated, read-only open financial data MCP server from [TradingLookup](h
 - **Remote Streamable HTTP URL (Directory-clean, 18 tools, zero promo codes):** `https://tradinglookup.com/mcp/directory`
 - **Server Card:** `https://tradinglookup.com/.well-known/mcp/server-card.json`
 - **OpenAPI 3.1 Spec:** `https://tradinglookup.com/openapi.json`
+- **Protocol Versions:** `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`
 - **Authentication:** None. Read-only.
 - **License:** Data published under CC BY 4.0. Credit TradingLookup and link the source page.
 
@@ -51,6 +52,18 @@ Unauthenticated, read-only open financial data MCP server from [TradingLookup](h
 ```
 
 CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. Data only, not financial advice. Verified by TradingLookup.
+
+## Canonical Deep Links
+
+| Surface | Canonical URL |
+|---|---|
+| Open Data Catalog | https://tradinglookup.com/data/ |
+| Retail CFD Loss-Rate Panel | https://tradinglookup.com/brokers/cfd-loss-rates/ |
+| Prop Pass-Probability Study | https://tradinglookup.com/prop-firms/pass-probability-study/ |
+| Firm-Published Pass & Payout Rates | https://tradinglookup.com/prop-firms/pass-and-payout-rates/ |
+| Official Economic Calendar | https://tradinglookup.com/economic-calendar/ |
+| Global Market Hours | https://tradinglookup.com/market-hours/ |
+| Agent & OpenAPI Documentation | https://tradinglookup.com/for-ai-agents/ |
 
 ## Glama Directory
 

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use the TradingLookup MCP server or its outputs, please cite it below."
+type: software
+title: "TradingLookup Read-Only MCP Server (tradinglookup/mcp)"
+version: "2.0.0"
+date-released: "2026-12-08"
+license: CC-BY-4.0
+url: "https://tradinglookup.com/for-ai-agents/"
+repository-code: "https://github.com/tradinglookup/mcp"
+authors:
+  - name: "TradingLookup"
+    website: "https://tradinglookup.com/data/"
+keywords:
+  - mcp
+  - model-context-protocol
+  - open-data
+  - prop-firms
+  - cfd-loss-rates
+  - economic-calendar
+abstract: "Public manifest and documentation for TradingLookup's read-only Streamable HTTP Model Context Protocol server at https://tradinglookup.com/mcp."
