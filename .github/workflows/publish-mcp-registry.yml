@@ -1,0 +1,62 @@
+# Manual OIDC publish workflow for github.com/tradinglookup/mcp.
+# Triggered strictly by hand via workflow_dispatch after confirming https://tradinglookup.com/mcp is live.
+name: Publish MCP Server to Official Registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Verify live MCP v2.1.0 endpoints respond
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 20 -X POST https://tradinglookup.com/mcp \
+            -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | grep -q '"subscribe_price_alerts"'
+          curl --fail --silent --show-error --max-time 20 -X POST https://tradinglookup.com/mcp-neutral \
+            -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | grep -q '"find_prop_firms"'
+
+      - name: Stamp numeric GitHub repository ID into server.json
+        env:
+          GITHUB_REPOSITORY_ID: ${{ github.repository_id }}
+        run: |
+          set -euo pipefail
+          node scripts/stamp-repo-id.mjs "$GITHUB_REPOSITORY_ID"
+
+      - name: Download and validate with mcp-publisher
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_linux_${arch}.tar.gz"
+          curl --fail --location --silent --show-error --output "$archive" \
+            "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/$archive"
+          ver="${MCP_PUBLISHER_VERSION#v}"
+          curl --fail --location --silent --show-error --output checksums.txt \
+            "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/registry_${ver}_checksums.txt"
+          grep "  ${archive}$" checksums.txt | sha256sum --check -
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" checksums.txt
+
+      - name: Validate, authenticate via GitHub OIDC, and publish
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/mcp-publisher" validate
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish

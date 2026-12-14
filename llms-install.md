@@ -2,8 +2,9 @@
 
 Unauthenticated, read-only open financial data MCP server from [TradingLookup](https://tradinglookup.com/data/) (independent financial data directory maintained by Alexander Burnett and Sydney Stones). Each figure comes from the firm's own pages or an official regulatory source, with the verification date and canonical source URL.
 
-- **Remote Streamable HTTP URL (Full, 19 tools):** `https://tradinglookup.com/mcp`
+- **Remote Streamable HTTP URL (Full, 20 tools):** `https://tradinglookup.com/mcp`
 - **Remote Streamable HTTP URL (Directory-clean, 18 tools, zero promo codes):** `https://tradinglookup.com/mcp/directory`
+- **Remote Streamable HTTP URL (Strict ad-free neutral alias, 18 tools):** `https://tradinglookup.com/mcp-neutral`
 - **Server Card:** `https://tradinglookup.com/.well-known/mcp/server-card.json`
 - **OpenAPI 3.1 Spec:** `https://tradinglookup.com/openapi.json`
 - **Authentication:** None. Read-only.
@@ -31,7 +32,8 @@ Unauthenticated, read-only open financial data MCP server from [TradingLookup](h
 | `get_economic_releases` | Scheduled official dates and times for central bank decisions (FOMC, BoE, ECB, RBA, SARB, RBI) and macro releases (CPI, NFP, GDP, PCE, PPI) | `event_or_bank`, `days_ahead`, `limit` |
 | `is_market_open` | Check whether a global stock exchange is open now or on a specific date, with local sessions, holidays, and early closes | `exchange`, `at` |
 | `calculate_india_brokerage` | Deterministic brokerage and statutory charges (STT, NSE transaction charge, SEBI fee, stamp duty, DP, GST) for Indian stockbrokers | `broker`, `segment`, `buy_price`, `sell_price`, `quantity` (all required) |
-| `get_promo_code` | Verified firm-issued promo code where available (`/mcp` only; omitted on `/mcp/directory`) | `firm` |
+| `get_promo_code` | Verified firm-issued promo code where available (`/mcp` only; omitted on `/mcp/directory` and `/mcp-neutral`) | `firm` |
+| `subscribe_price_alerts` | Record an explicit double-opt-in email alert request for price drops or rule changes (`/mcp` only; omitted on `/mcp/directory` and `/mcp-neutral`) | `email`, `topics`, `explicit_consent` |
 
 ## Connect
 

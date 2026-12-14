@@ -1,14 +1,29 @@
 # TradingLookup MCP Server
 
-Unauthenticated, read-only open financial data MCP server from [TradingLookup](https://tradinglookup.com/data/) (independent financial data directory maintained by Alexander Burnett and Sydney Stones). Each figure comes from the firm's own pages or an official regulatory source, with the verification date and canonical source URL.
+Unauthenticated, read-only open financial data MCP server (`io.github.tradinglookup/data`, v2.1.0) from [TradingLookup](https://tradinglookup.com/data/) (independent financial data directory maintained by Alexander Burnett and Sydney Stones). Each figure comes from the firm's own pages or an official regulatory source, with the verification date and canonical source URL.
 
-- **Remote Streamable HTTP URL (Full, 19 tools):** `https://tradinglookup.com/mcp`
-- **Remote Streamable HTTP URL (Directory-clean, 18 tools, zero promo codes):** `https://tradinglookup.com/mcp/directory`
+- **Official MCP Registry ID:** `io.github.tradinglookup/data` (`v2.1.0`, schema `2025-12-11`, GitHub repo ID `1483395069`)
+- **Remote Streamable HTTP URL (Full, 20 tools — 19 read-only + double-opt-in alerts):** `https://tradinglookup.com/mcp`
+- **Remote Streamable HTTP URL (Directory-clean, 18 strictly read-only tools, zero promo codes):** `https://tradinglookup.com/mcp/directory`
+- **Remote Streamable HTTP URL (Strict ad-free neutral alias, 18 strictly read-only tools):** `https://tradinglookup.com/mcp-neutral`
 - **Server Card:** `https://tradinglookup.com/.well-known/mcp/server-card.json`
 - **OpenAPI 3.1 Spec:** `https://tradinglookup.com/openapi.json`
 - **Protocol Versions:** `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`
-- **Authentication:** None. Read-only.
-- **License:** Data published under CC BY 4.0. Credit TradingLookup and link the source page.
+- **Authentication:** None.
+- **License:** Data published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit TradingLookup and link the source page.
+
+## Repository Manifests & Publishing
+
+- `server.json` — Official MCP Registry manifest (`2025-12-11` schema, v2.1.0, `io.github.tradinglookup/data`, `repository.id = 1483395069`).
+- `glama.json` — Glama server ownership file listing maintainers `10aburnett` and `sydstones`.
+- `manifest.json` — Machine-readable catalog of all 20 tools, safety annotations, endpoints, and portable MCP Apps UI resources.
+- `scripts/stamp-repo-id.mjs` — Validates `server.json` constraints and verifies or stamps the numeric GitHub `repository.id`.
+- `.github/workflows/publish-mcp-registry.yml` — Manual `workflow_dispatch` GitHub Actions OIDC workflow for publishing `server.json` to the Official MCP Registry without long-lived secrets.
+
+## Portable MCP Apps Inline UI Resources
+
+- `ui://prop-compare-card` (`text/html;profile=mcp-app`) — Linked from `compare_prop_firms` and `compare_firms`.
+- `ui://payout-check-card` (`text/html;profile=mcp-app`) — Linked from `get_payout_proof`.
 
 ## Tools
 
@@ -32,7 +47,8 @@ Unauthenticated, read-only open financial data MCP server from [TradingLookup](h
 | `get_economic_releases` | Scheduled official dates and times for central bank decisions (FOMC, BoE, ECB, RBA, SARB, RBI) and macro releases (CPI, NFP, GDP, PCE, PPI) | `event_or_bank`, `days_ahead`, `limit` |
 | `is_market_open` | Check whether a global stock exchange is open now or on a specific date, with local sessions, holidays, and early closes | `exchange`, `at` |
 | `calculate_india_brokerage` | Deterministic brokerage and statutory charges (STT, NSE transaction charge, SEBI fee, stamp duty, DP, GST) for Indian stockbrokers | `broker`, `segment`, `buy_price`, `sell_price`, `quantity` (all required) |
-| `get_promo_code` | Verified firm-issued promo code where available (`/mcp` only; omitted on `/mcp/directory`) | `firm` |
+| `get_promo_code` | Verified firm-issued promo code where available (`/mcp` only; omitted on `/mcp/directory` and `/mcp-neutral`) | `firm` |
+| `subscribe_price_alerts` | Record an explicit double-opt-in email alert request for price drops or rule changes (`/mcp` only; omitted on `/mcp/directory` and `/mcp-neutral`) | `email`, `topics`, `explicit_consent` |
 
 ## Connect
 
@@ -51,7 +67,9 @@ Unauthenticated, read-only open financial data MCP server from [TradingLookup](h
 }
 ```
 
-CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. Data only, not financial advice. Verified by TradingLookup.
+> CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage.
+
+Data only, not financial or trading advice. Verified by TradingLookup.
 
 ## Canonical Deep Links
 
