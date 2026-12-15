@@ -71,17 +71,25 @@ Unauthenticated, read-only open financial data MCP server (`io.github.tradingloo
 
 Data only, not financial or trading advice. Verified by TradingLookup.
 
-## Canonical Deep Links
+## Canonical Study & Research Hubs
 
-| Surface | Canonical URL |
-|---|---|
-| Open Data Catalog | https://tradinglookup.com/data/ |
-| Retail CFD Loss-Rate Panel | https://tradinglookup.com/brokers/cfd-loss-rates/ |
-| Prop Pass-Probability Study | https://tradinglookup.com/prop-firms/pass-probability-study/ |
-| Firm-Published Pass & Payout Rates | https://tradinglookup.com/prop-firms/pass-and-payout-rates/ |
-| Official Economic Calendar | https://tradinglookup.com/economic-calendar/ |
-| Global Market Hours | https://tradinglookup.com/market-hours/ |
-| Agent & OpenAPI Documentation | https://tradinglookup.com/for-ai-agents/ |
+| Study / Hub | Canonical URL | Scope |
+| --- | --- | --- |
+| Pass Probability Study | https://tradinglookup.com/prop-firms/pass-probability-study/ | 44.4M-path Monte Carlo pass and first-payout cost benchmarks |
+| Retail CFD Loss Rates | https://tradinglookup.com/brokers/cfd-loss-rates/ | UK FCA and EU ESMA retail CFD account loss-rate disclosures (2018-2026) |
+| State of Retail CFD Losses | https://tradinglookup.com/data/state-of-retail-cfd-losses/ | Longitudinal analysis of retail CFD investor loss persistence |
+| Prop Firm Fine Print Index | https://tradinglookup.com/prop-firms/fine-print-index/ | Mechanical 16-term disclosure score and contract-clause audit |
+| Prop Firm Payout Proof | https://tradinglookup.com/prop-firms/payout-proof/ | Public payout evidence tiers, printed totals, and on-chain tracking |
+| Prop Firm Payout Rules | https://tradinglookup.com/prop-firms/payout-rules/ | Profit splits, withdrawal minimums, schedules, and consistency caps |
+| Pass and Payout Rates | https://tradinglookup.com/prop-firms/pass-and-payout-rates/ | Firm-disclosed evaluation pass rates and funded-to-payout ratios |
+| Prop Firm Closures Register | https://tradinglookup.com/prop-firms/closures-register/ | Documented prop firm closures, suspensions, and counterparty risk history |
+| Prop Firm Rule & Fee Changes | https://tradinglookup.com/prop-firms/changes/ | Dated changelog of observed fee, drawdown, and payout updates |
+| US Futures, Forex & Crypto Prop Firms | https://tradinglookup.com/prop-firms/us-futures/ | [US Futures](https://tradinglookup.com/prop-firms/us-futures/), [Forex](https://tradinglookup.com/prop-firms/forex/), and [Crypto](https://tradinglookup.com/prop-firms/crypto/) prop firm ledgers |
+| State of Prop Firms & Price Index | https://tradinglookup.com/data/state-of-prop-firms/ | [State of Prop Firms](https://tradinglookup.com/data/state-of-prop-firms/) and [Price Index (2026-12)](https://tradinglookup.com/data/prop-firm-price-index/2026-12/) |
+| UK FCA Crypto License Tracker | https://tradinglookup.com/crypto-exchanges/uk-licence-tracker/ | FCA register status, [availability](https://tradinglookup.com/crypto-exchanges/availability/), [spot fees](https://tradinglookup.com/crypto-exchanges/fees/), and [perps](https://tradinglookup.com/crypto-exchanges/perps/) |
+| Economic Calendar & Market Hours | https://tradinglookup.com/economic-calendar/ | [Macro calendar](https://tradinglookup.com/economic-calendar/), [global market hours](https://tradinglookup.com/market-hours/), and [exchange holidays](https://tradinglookup.com/market-hours/holidays/) |
+| Interactive Calculators & Journals | https://tradinglookup.com/prop-firms/tools/true-cost-calculator/ | [True Cost](https://tradinglookup.com/prop-firms/tools/true-cost-calculator/), [Drawdown](https://tradinglookup.com/prop-firms/tools/drawdown-calculator/), [Consistency Rule](https://tradinglookup.com/prop-firms/tools/consistency-rule-calculator/), [Fee Curve](https://tradinglookup.com/trading-tools/fee-curve-calculator/), and [Trading Journals](https://tradinglookup.com/trading-tools/trading-journals/) |
+| Open Data Catalog | https://tradinglookup.com/data/ | CC BY 4.0 CSV, JSON, and Frictionless datasets with source receipts |
 
 ## Glama Directory
 
