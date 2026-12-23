@@ -58,6 +58,7 @@ Unauthenticated, read-only open financial data MCP server (`io.github.tradingloo
 ## Connect
 
 - **Claude:** Settings > Connectors > Add custom connector > `https://tradinglookup.com/mcp/directory`
+- **Claude Code plugin:** `/plugin install tradinglookup --marketplace tradinglookup/mcp`
 - **ChatGPT:** Settings > Apps > Developer mode > Create > `https://tradinglookup.com/mcp/directory`
 - **Gemini CLI:** `gemini extensions install https://github.com/tradinglookup/mcp`
 - **VS Code / Cursor / Cline / other MCP clients:**
