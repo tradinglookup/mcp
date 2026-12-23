@@ -3,7 +3,7 @@
   "name": "io.github.tradinglookup/data",
   "title": "TradingLookup Open Data",
   "description": "Read-only open financial data on prop firms, brokers, crypto access, and market hours (CC BY 4.0).",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "websiteUrl": "https://tradinglookup.com/data/",
   "repository": {
     "url": "https://github.com/tradinglookup/mcp",

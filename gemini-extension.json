@@ -1,6 +1,6 @@
 {
   "name": "tradinglookup",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Unauthenticated, read-only open financial data MCP server from TradingLookup (prop firms, CFD loss rates, crypto access, market hours, economic calendar).",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

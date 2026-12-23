@@ -4,7 +4,7 @@
     "name": "io.github.tradinglookup/data",
     "title": "TradingLookup Open Data",
     "description": "Read-only open financial data on prop firms, brokers, crypto access, and market hours (CC BY 4.0).",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "websiteUrl": "https://tradinglookup.com/data/",
     "repository": {
       "url": "https://github.com/tradinglookup/mcp",
@@ -59,21 +59,25 @@
   ],
   "auth": "none",
   "read_only": true,
-  "read_only_tool_count": 19,
-  "directory_tool_count": 18,
-  "neutral_tool_count": 18,
+  "read_only_tool_count": 22,
+  "directory_tool_count": 20,
+  "neutral_tool_count": 20,
   "mcp_apps": [
     {
-      "uri": "ui://prop-compare-card",
+      "uri": "ui://tradinglookup/firms-1",
       "mimeType": "text/html;profile=mcp-app"
     },
     {
-      "uri": "ui://payout-check-card",
+      "uri": "ui://tradinglookup/payout-proof-1",
+      "mimeType": "text/html;profile=mcp-app"
+    },
+    {
+      "uri": "ui://tradinglookup/code-1",
       "mimeType": "text/html;profile=mcp-app"
     }
   ],
   "license": "CC-BY-4.0",
-  "tool_count": 20,
+  "tool_count": 23,
   "tools": [
     {
       "name": "search",
@@ -120,7 +124,7 @@
     {
       "name": "get_dataset",
       "title": "Describe one dataset",
-      "description": "One dataset in full: what it holds, its files with columns and row counts, the download addresses, the license and how to cite it.",
+      "description": "One dataset in full: what it holds, its files with columns and row counts, the download addresses, the licence and how to cite it.",
       "directory_safe": true,
       "neutral_safe": true,
       "has_output_schema": true,
@@ -134,7 +138,7 @@
     {
       "name": "read_rows",
       "title": "Read rows from a dataset file",
-      "description": "Rows from one CSV file of a dataset, at most 50 a call. Filter with \"where\" (column: text the value must contain). Files over 200 KB are not read whole: filter by firm_slug to read one firm, or use the download address in the result.",
+      "description": "Rows from one CSV file of a dataset, at most 50 a call. Filter with \"where\": a list of column and text pairs. Files over 200 KB are not read whole: filter by firm_slug to read one firm, or use the download address in the result.",
       "directory_safe": true,
       "neutral_safe": true,
       "has_output_schema": true,
@@ -157,7 +161,8 @@
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false
-      }
+      },
+      "mcp_app_resource_uri": "ui://tradinglookup/code-1"
     },
     {
       "name": "find_prop_firms",
@@ -171,7 +176,8 @@
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false
-      }
+      },
+      "mcp_app_resource_uri": "ui://tradinglookup/firms-1"
     },
     {
       "name": "get_rule_changes",
@@ -214,7 +220,7 @@
         "idempotentHint": true,
         "openWorldHint": false
       },
-      "mcp_app_resource_uri": "ui://prop-compare-card"
+      "mcp_app_resource_uri": "ui://tradinglookup/firms-1"
     },
     {
       "name": "check_country_access",
@@ -243,7 +249,7 @@
         "idempotentHint": true,
         "openWorldHint": false
       },
-      "mcp_app_resource_uri": "ui://payout-check-card"
+      "mcp_app_resource_uri": "ui://tradinglookup/payout-proof-1"
     },
     {
       "name": "get_cfd_loss_rate",
@@ -317,8 +323,8 @@
     },
     {
       "name": "compare_firms",
-      "title": "Compare two prop firms with Monte Carlo survival & cost",
-      "description": "Head-to-head comparison of two prop firms on verified all-in cost to funded, profit split, drawdown rules, news-trading policy, and 44.4M-path Monte Carlo first-payout probability and expected total cost.",
+      "title": "Compare two prop firms: true cost, drawdown, payout rules",
+      "description": "Two prop firms side by side: price plus activation fee (cost_to_funded_usd), drawdown, and our summary of each firm's payout rules (split, minimum, schedule, consistency). Each firm has last_checked, last_changed and #fact- links to cite. No simulated figures.",
       "directory_safe": true,
       "neutral_safe": true,
       "has_output_schema": true,
@@ -328,12 +334,12 @@
         "idempotentHint": true,
         "openWorldHint": false
       },
-      "mcp_app_resource_uri": "ui://prop-compare-card"
+      "mcp_app_resource_uri": "ui://tradinglookup/firms-1"
     },
     {
       "name": "simulate_pass_cost",
-      "title": "Simulate prop firm evaluation pass rate & expected cost",
-      "description": "Reads TradingLookup's 44.4M-path Monte Carlo prop-firm study to return evaluation pass probability, funded-to-payout rate, expected attempts to pass, and expected total cost to first payout for a firm under conservative (45% WR), balanced (50% WR), or aggressive (55% WR) trader profiles.",
+      "title": "Prop firm pass rates and cost to a first payout",
+      "description": "Pass and payout rates one prop firm has published itself (firm_published_rates), each with its period, base, source and date. The simulated cost to a first payout is paused until our Monte Carlo study is rerun with corrected rules and fees, so expected_cost_to_first_payout_usd and simulation are null.",
       "directory_safe": true,
       "neutral_safe": true,
       "has_output_schema": true,
@@ -345,6 +351,35 @@
       }
     },
     {
+      "name": "check_consistency_denial",
+      "title": "Check a prop firm consistency rule",
+      "description": "Pass or fail on a prop firm consistency rule (largest winning day as a share of total net profit), with the extra net profit in USD needed to get back under the cap. Give a firm and plan to use the cap on its own pages, or max_day_pct to use your own. Returns the firm's words, the page they came from, the date we read them and a #fact- link to cite. Arithmetic only, not financial or trading advice.",
+      "directory_safe": true,
+      "neutral_safe": true,
+      "has_output_schema": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_verified_code",
+      "title": "Code for one prop firm, with checkout proof",
+      "description": "The discount code one prop firm issued to TradingLookup, marked (Ad), with the date we last checked it at that firm's checkout. Only firms approved on our public codes feed return a code; any other firm returns code null. checkout_verified is false when we have not checked the code at checkout yet.",
+      "directory_safe": false,
+      "neutral_safe": false,
+      "has_output_schema": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "mcp_app_resource_uri": "ui://tradinglookup/code-1"
+    },
+    {
       "name": "subscribe_price_alerts",
       "title": "Subscribe to TradingLookup price and rule alerts",
       "description": "Idempotently record an explicit double-opt-in email alert request for prop firm price drops, weekly rule changes, retail CFD loss rates, or UK FCA register updates. Call only when the user explicitly supplies their email address and consents (explicit_consent=true or consent=true) under UK PECR and UK GDPR. Stores a pending double-opt-in record only and never sends unsolicited emails.",
@@ -353,6 +388,20 @@
       "has_output_schema": true,
       "annotations": {
         "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_agent_summary",
+      "title": "Fetch concise Markdown agent summary",
+      "description": "Returns a concise, citation-ready Markdown summary (<= 600 words for datasets, vertical hubs, and entity dossiers, or the 25-fact Master Newsroom Fact Sheet) for one TradingLookup hub, open dataset, prop firm, CFD broker, trading tool, or press fact sheet, with canonical URL, check dates, and CC BY 4.0 license.",
+      "directory_safe": true,
+      "neutral_safe": true,
+      "has_output_schema": true,
+      "annotations": {
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false

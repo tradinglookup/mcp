@@ -11,7 +11,8 @@ description: >-
   Zero-auth, read-only MCP server for dated facts on prop firms, retail CFD
   loss rates (with FCA COBS 22.5 warning), US/UK crypto exchange access, Indian
   stockbroker fees, central bank release schedules, and global market hours
-  under CC BY 4.0.
+  under CC BY 4.0. Tool input schemas follow the strict JSON Schema rules
+  Anthropic publishes for Claude Opus 5.6.
 license: CC-BY-4.0
 homepage: https://tradinglookup.com/for-ai-agents/
 documentation: https://tradinglookup.com/data/

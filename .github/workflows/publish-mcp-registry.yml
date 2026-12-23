@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Verify live MCP v2.1.0 endpoints respond
+      - name: Verify live MCP v2.2.0 endpoints respond
         run: |
           set -euo pipefail
           curl --fail --silent --show-error --max-time 20 -X POST https://tradinglookup.com/mcp \
