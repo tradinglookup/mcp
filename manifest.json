@@ -4,7 +4,7 @@
     "name": "io.github.tradinglookup/data",
     "title": "TradingLookup Open Data",
     "description": "Read-only open financial data on prop firms, brokers, crypto access, and market hours (CC BY 4.0).",
-    "version": "2.2.0",
+    "version": "2.3.0",
     "websiteUrl": "https://tradinglookup.com/data/",
     "repository": {
       "url": "https://github.com/tradinglookup/mcp",
@@ -339,7 +339,7 @@
     {
       "name": "simulate_pass_cost",
       "title": "Prop firm pass rates and cost to a first payout",
-      "description": "Pass and payout rates one prop firm has published itself (firm_published_rates), each with its period, base, source and date. The simulated cost to a first payout is paused until our Monte Carlo study is rerun with corrected rules and fees, so expected_cost_to_first_payout_usd and simulation are null.",
+      "description": "Pass and payout rates one prop firm has published itself (firm_published_rates), each with its period, base, source and date. Also our simulated cost to a first payout (expected_cost_to_first_payout_usd) for one plan and one trader profile, with the rules used and the ones we had to assume (modeled_fields). It is null when our latest read shows a different fee or no longer lists the plan. Simulated figures are estimates, not firm data.",
       "directory_safe": true,
       "neutral_safe": true,
       "has_output_schema": true,

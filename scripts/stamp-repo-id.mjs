@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Validate server.json v2.2.0 constraints and optionally stamp the numeric GitHub repository.id.
+// Validate server.json v2.3.0 constraints and optionally stamp the numeric GitHub repository.id.
 // Usage:
 //   node scripts/stamp-repo-id.mjs [numeric_github_repo_id] [--check-only]
 import { readFileSync, writeFileSync } from 'node:fs';

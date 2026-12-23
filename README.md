@@ -1,8 +1,8 @@
 # TradingLookup MCP Server
 
-Unauthenticated, read-only open financial data MCP server (`io.github.tradinglookup/data`, v2.2.0) from [TradingLookup](https://tradinglookup.com/data/) (independent financial data directory maintained by Alexander Burnett and Sydney Stones). Each figure comes from the firm's own pages or an official regulatory source, with the verification date and canonical source URL.
+Unauthenticated, read-only open financial data MCP server (`io.github.tradinglookup/data`, v2.3.0) from [TradingLookup](https://tradinglookup.com/data/) (independent financial data directory maintained by Alexander Burnett and Sydney Stones). Each figure comes from the firm's own pages or an official regulatory source, with the verification date and canonical source URL.
 
-- **Official MCP Registry ID:** `io.github.tradinglookup/data` (`v2.2.0`, schema `2025-12-11`, GitHub repo ID `1483395069`)
+- **Official MCP Registry ID:** `io.github.tradinglookup/data` (`v2.3.0`, schema `2025-12-11`, GitHub repo ID `1483395069`)
 - **Remote Streamable HTTP URL (Full, 23 tools — 22 read-only + double-opt-in alerts):** `https://tradinglookup.com/mcp`
 - **Remote Streamable HTTP URL (Directory-clean, 20 strictly read-only tools, zero promo codes):** `https://tradinglookup.com/mcp/directory`
 - **Remote Streamable HTTP URL (Strict ad-free neutral alias, 20 strictly read-only tools):** `https://tradinglookup.com/mcp-neutral`
@@ -15,7 +15,7 @@ Unauthenticated, read-only open financial data MCP server (`io.github.tradingloo
 
 ## Repository Manifests & Publishing
 
-- `server.json` — Official MCP Registry manifest (`2025-12-11` schema, v2.2.0, `io.github.tradinglookup/data`, `repository.id = 1483395069`).
+- `server.json` — Official MCP Registry manifest (`2025-12-11` schema, v2.3.0, `io.github.tradinglookup/data`, `repository.id = 1483395069`).
 - `glama.json` — Glama server ownership file listing maintainers `10aburnett` and `sydstones`.
 - `manifest.json` — Machine-readable catalog of all 23 tools, safety annotations, endpoints, and portable MCP Apps UI resources.
 - `scripts/stamp-repo-id.mjs` — Validates `server.json` constraints and verifies or stamps the numeric GitHub `repository.id`.
@@ -39,7 +39,7 @@ Unauthenticated, read-only open financial data MCP server (`io.github.tradingloo
 | `find_prop_firms` | Find prop firm plans by verified cost to funded, market, size, country, drawdown, rails, and rules | `market`, `account_size`, `country`, `news_trading`, `platform`, `max_cost_usd`, `drawdown_type`, `max_steps`, `no_consistency_rule`, `no_time_limit`, `max_activation_fee_usd`, `has_onchain_payout_proof`, `payout_rail`, `checkout_rail`, `limit` |
 | `compare_prop_firms` | Compare two to four prop firms side by side on verified cost, profit split, drawdown, platforms, and news rules | `firms` (required, 2-4 names), `account_size`, `country` |
 | `compare_firms` | Two prop firms side by side on true cost, drawdown, and payout rules, with `#fact-` source links | `firm_a` (required), `firm_b` (required), `account_size` |
-| `simulate_pass_cost` | Pass and payout rates the firm has published itself. The simulated cost to a first payout is paused until the study is rerun | `firm` (required), `profile` (`conservative_45`, `balanced_50`, `aggressive_55`) |
+| `simulate_pass_cost` | Pass and payout rates the firm has published itself, and our simulated cost to a first payout. It lists every rule we had to assume | `firm` (required), `profile` (`conservative_45`, `balanced_50`, `aggressive_55`, `no_edge_40`) |
 | `check_consistency_denial` | Pass or fail on a consistency rule, with the extra profit in USD needed to clear the cap | `best_day_usd`, `total_profit_usd` (both required), `firm`, `plan`, `max_day_pct` |
 | `get_agent_summary` | Short Markdown summary of one hub, dataset, firm, broker, or tool page | `slug` (required) |
 | `check_country_access` | Check which futures or forex prop firms' restricted-country lists name a country, with payout and checkout rails | `country` (required), `firm`, `market` |
@@ -81,7 +81,7 @@ Data only, not financial or trading advice. Verified by TradingLookup.
 
 | Study / Hub | Canonical URL | Scope |
 | --- | --- | --- |
-| Pass Probability Study | https://tradinglookup.com/prop-firms/pass-probability-study/ | Our simulated pass odds and costs are paused until the study is rerun with corrected rules and fees |
+| Pass Probability Study | https://tradinglookup.com/prop-firms/pass-probability-study/ | Our simulated pass odds and costs for 154 prop firms (61.6M simulated paths) |
 | Retail CFD Loss Rates | https://tradinglookup.com/brokers/cfd-loss-rates/ | UK FCA and EU ESMA retail CFD account loss-rate disclosures (2018-2026) |
 | State of Retail CFD Losses | https://tradinglookup.com/data/state-of-retail-cfd-losses/ | Longitudinal analysis of retail CFD investor loss persistence |
 | Prop Firm Fine Print Index | https://tradinglookup.com/prop-firms/fine-print-index/ | Mechanical 16-term disclosure score and contract-clause audit |
