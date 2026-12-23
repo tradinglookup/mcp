@@ -1,0 +1,104 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tradinglookup",
+  "version": "1.0.0",
+  "description": "Dated facts about prop trading firms, brokers and market hours, with source links. Read-only.",
+  "author": {
+    "name": "TradingLookup",
+    "email": "hello@tradinglookup.com",
+    "url": "https://tradinglookup.com"
+  },
+  "homepage": "https://tradinglookup.com/for-ai-agents/",
+  "repository": "https://github.com/tradinglookup/mcp",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "prop firms",
+    "trading",
+    "market hours",
+    "economic calendar",
+    "open data"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "TradingLookup",
+        "shortDescription": "Prop firm and market facts",
+        "longDescription": "Look up dated facts about prop trading firms, brokers and markets. Figures come from each firm's own pages or an official source, with the date we read them and a link to our source page. Some payout evidence comes from outside trackers or public blockchains, and some totals are our own sums.\n\n- Find prop firm plans by cost to a funded account, account size, country, platform and drawdown type.\n- Compare prop firms side by side: fees, payout rules and trading rules.\n- See what changed in a firm's rules or prices, and what public evidence shows that it pays.\n- Look up the share of retail CFD accounts that lose money at UK and EU providers.\n- Check whether a stock exchange is open, its holidays and early closes.\n- Get the dates of central bank decisions and economic releases.\n\nRead-only. No sign-in needed. It cannot place trades or move money. It returns no promo codes and no partner links. Some pages on tradinglookup.com carry links that may earn us a commission.\n\nData only, not financial advice. CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage.",
+        "developerName": "TradingLookup",
+        "category": "Finance",
+        "capabilities": [
+          "Compare prop firm costs and rules",
+          "Check market hours and release dates",
+          "Look up CFD loss rates"
+        ],
+        "websiteURL": "https://tradinglookup.com/",
+        "supportURL": "https://tradinglookup.com/contact/",
+        "privacyPolicyURL": "https://tradinglookup.com/privacy/",
+        "termsOfServiceURL": "https://tradinglookup.com/terms/",
+        "defaultPrompt": [
+          "Cheapest futures prop firms to get funded at $50K?",
+          "Compare Topstep and FunderPro Futures at $50K.",
+          "What changed in Topstep's rules lately?"
+        ],
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find low-cost plans",
+              "prompt": "Cheapest futures prop firms to get funded at $50K?",
+              "tools_triggered": "find_prop_firms",
+              "expected_behavior": "List futures plans at $50K in order of cost to a funded account, each with its read date and a source link."
+            },
+            {
+              "description": "Compare two firms",
+              "prompt": "Compare Topstep and FunderPro Futures at $50K.",
+              "tools_triggered": "compare_prop_firms",
+              "expected_behavior": "Show both firms side by side with cost, drawdown and profit split, read dates and source links."
+            },
+            {
+              "description": "See rule changes",
+              "prompt": "What changed in Topstep's rules lately?",
+              "tools_triggered": "get_rule_changes",
+              "expected_behavior": "List dated before and after changes in our record of Topstep, with sources, or say that none are recorded."
+            },
+            {
+              "description": "Check market hours",
+              "prompt": "Is the NYSE open on December 24?",
+              "tools_triggered": "is_market_open",
+              "expected_behavior": "Say whether the NYSE opens that day and give any early close in New York time, with a source link."
+            },
+            {
+              "description": "Find release dates",
+              "prompt": "When is the next Fed decision?",
+              "tools_triggered": "get_economic_releases",
+              "expected_behavior": "Give the date and time zone of the next scheduled FOMC decision, with a source link."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Codes are not covered",
+              "prompt": "Give me a discount code for Topstep."
+            },
+            {
+              "description": "It cannot trade",
+              "prompt": "Buy one E-mini S&P 500 contract in my account."
+            },
+            {
+              "description": "No promise of results",
+              "prompt": "Which prop firm guarantees that I will make money?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+          "countries": [],
+        "release_notes": "First release: 20 read-only tools and two skills."
+      }
+    }
+  }
+}
