@@ -1,0 +1,12 @@
+{
+  "name": "tradinglookup",
+  "displayName": "TradingLookup",
+  "version": "1.0.0",
+  "description": "Prop firm costs, rules and payout evidence, CFD loss rates, market hours and economic release dates, with source links and read dates.",
+  "author": { "name": "TradingLookup", "email": "hello@tradinglookup.com", "url": "https://tradinglookup.com/" },
+  "homepage": "https://tradinglookup.com/for-ai-agents/",
+  "privacyPolicyUrl": "https://tradinglookup.com/privacy/",
+  "repository": "https://github.com/tradinglookup/mcp",
+  "license": "CC-BY-4.0",
+  "keywords": ["prop-firms", "trading", "market-hours", "economic-calendar", "cfd", "open-data"]
+}

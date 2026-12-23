@@ -1,0 +1,12 @@
+{
+  "name": "tradinglookup",
+  "description": "TradingLookup's plugin for Claude: prop firm, broker and market facts with sources.",
+  "owner": { "name": "TradingLookup", "email": "hello@tradinglookup.com" },
+  "plugins": [
+    {
+      "name": "tradinglookup",
+      "source": "./plugins/tradinglookup",
+      "description": "Prop firm costs, rules and payout evidence, CFD loss rates, market hours and economic release dates, with source links and read dates."
+    }
+  ]
+}

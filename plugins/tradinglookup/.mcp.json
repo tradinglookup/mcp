@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "tradinglookup": { "type": "http", "url": "https://tradinglookup.com/mcp/directory" }
+  }
+}
