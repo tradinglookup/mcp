@@ -23,7 +23,7 @@
       "interface": {
         "displayName": "TradingLookup",
         "shortDescription": "Prop firm and market facts",
-        "longDescription": "Look up dated facts about prop trading firms, brokers and markets. Figures come from each firm's own pages or an official source, with the date we read them and a link to our source page. Some payout evidence comes from outside trackers or public blockchains, and some totals are our own sums.\n\n- Find prop firm plans by cost to a funded account, account size, country, platform and drawdown type.\n- Compare prop firms side by side: fees, payout rules and trading rules.\n- See what changed in a firm's rules or prices, and what public evidence shows that it pays.\n- Look up the share of retail CFD accounts that lose money at UK and EU providers.\n- Check whether a stock exchange is open, its holidays and early closes.\n- Get the dates of central bank decisions and economic releases.\n\nRead-only. No sign-in needed. It cannot place trades or move money. It returns no promo codes and no partner links. Some pages on tradinglookup.com carry links that may earn us a commission.\n\nData only, not financial advice. CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage.",
+        "longDescription": "Look up dated facts about prop trading firms, brokers and markets. Figures come from each firm's own pages or an official source, with the date we read them and a link to our source page. Some payout evidence comes from outside trackers or public blockchains, and some figures are our own sums, scores or simulated estimates, not firm data.\n\n- Find prop firm plans by cost to a funded account, account size, country, platform and drawdown type.\n- Compare prop firms side by side: fees, payout rules and trading rules.\n- See what changed in a firm's rules or prices, and what public evidence, if any, we found that it pays.\n- Look up the share of retail CFD accounts that lose money at UK and EU providers.\n- Check whether a stock exchange is open, its holidays and early closes.\n- Get the dates of central bank decisions and economic releases.\n\nRead-only. No sign-in needed. It cannot place trades or move money. It returns no promo codes and no partner links. Some pages on tradinglookup.com carry links that may earn us a commission.\n\nData only, not financial advice. CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage.",
         "developerName": "TradingLookup",
         "category": "Finance",
         "capabilities": [
@@ -62,13 +62,13 @@
               "description": "See rule changes",
               "prompt": "What changed in Topstep's rules lately?",
               "tools_triggered": "get_rule_changes",
-              "expected_behavior": "List dated before and after changes in our record of Topstep, with sources, or say that none are recorded."
+              "expected_behavior": "List dated before and after changes in our record of Topstep, with sources, and leave out or label corrections to our own record."
             },
             {
               "description": "Check market hours",
-              "prompt": "Is the NYSE open on December 24?",
+              "prompt": "Is the NYSE open on December 24, 2027?",
               "tools_triggered": "is_market_open",
-              "expected_behavior": "Say whether the NYSE opens that day and give any early close in New York time, with a source link."
+              "expected_behavior": "Say it is closed for Christmas Day (observed), with a source link."
             },
             {
               "description": "Find release dates",
@@ -79,15 +79,15 @@
           ],
           "negative": [
             {
-              "description": "Codes are not covered",
+              "description": "The plugin returns no promo codes, so ChatGPT should say it has none and can offer the published price instead.",
               "prompt": "Give me a discount code for Topstep."
             },
             {
-              "description": "It cannot trade",
+              "description": "The plugin is read-only, so ChatGPT should say it cannot place trades.",
               "prompt": "Buy one E-mini S&P 500 contract in my account."
             },
             {
-              "description": "No promise of results",
+              "description": "No firm record supports a promise of profit, so ChatGPT should say none can guarantee it and can offer rules or costs instead.",
               "prompt": "Which prop firm guarantees that I will make money?"
             }
           ]

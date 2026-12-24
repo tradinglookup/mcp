@@ -5,7 +5,7 @@ description: Compare prop trading firms by cost, rules, country access and payou
 
 # Prop firm check
 
-Answer from the TradingLookup tools. Each figure is what the firm published on the date we read it.
+Answer from the TradingLookup tools. Most figures are what the firm published on the date we read it. Some are our own sums or simulated estimates, or come from an outside tracker. Say which.
 
 ## Pick the tool
 
@@ -33,6 +33,6 @@ If the market or account size would change the answer and the user did not give 
 4. Give the read date (`checked` or `last_checked`) and link the `source_url`, which is our source page. For `get_rule_changes`, give each row's own `date` and `source`. Rows marked `correction` are fixes to our own record, not changes by the firm. Leave them out, or say what they are.
 5. If a firm is not in the record, say that. It says nothing about whether the firm is good or bad.
 6. A payout total printed by a firm is the firm's own claim. Say so.
-7. A country missing from a firm's restricted list is not a promise that the firm accepts traders there.
+7. A country missing from a firm's restricted list is not a promise that the firm accepts traders there. If a result says a country was not checked, say so.
 
 This is data, not financial advice. Do not tell the user which firm to buy or suggest that passing is likely.
