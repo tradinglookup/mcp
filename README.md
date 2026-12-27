@@ -1,5 +1,7 @@
 # TradingLookup MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tradinglookup-mcp-b3fc433f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tradinglookup-mcp-b3fc433f)
+
 Unauthenticated, read-only open financial data MCP server (`io.github.tradinglookup/data`, v2.3.0) from [TradingLookup](https://tradinglookup.com/data/) (independent financial data directory maintained by Alexander Burnett and Sydney Stones). Each figure comes from the firm's own pages or an official regulatory source, with the verification date and canonical source URL.
 
 - **Official MCP Registry ID:** `io.github.tradinglookup/data` (`v2.3.0`, schema `2025-12-11`, GitHub repo ID `1483395069`)
